@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clean-sync-app
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      APP_NAME: CleanSync
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost
+      LOG_CHANNEL: stack
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-cleansync}
+      DB_USERNAME: ${DB_USERNAME:-cleansync}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_HOST: ${MAIL_HOST:-mailhog}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+    volumes:
+      - ./:/var/www
+      - /var/www/vendor
+      - /var/www/node_modules
+    ports:
+      - "9000:9000"
+    networks:
+      - cleansync-network
+    depends_on:
+      - db
+
+  web:
+    image: nginx:alpine
+    container_name: clean-sync-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+      - ./docker/nginx/ssl:/etc/nginx/ssl
+    networks:
+      - cleansync-network
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: clean-sync-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-cleansync}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_USER: ${DB_USERNAME:-cleansync}
+      MYSQL_ALLOW_EMPTY_PASSWORD: "false"
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - cleansync-network
+    command: --default-authentication-plugin=mysql_native_password
+
+  node:
+    image: node:20-alpine
+    container_name: clean-sync-node
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - /var/www/node_modules
+    networks:
+      - cleansync-network
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: clean-sync-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - cleansync-network
+
+volumes:
+  db-data:
+    driver: local
+
+networks:
+  cleansync-network:
+    driver: bridge

@@ -1,0 +1,78 @@
+
+> test:e2e
+> playwright test
+
+
+Running 7 tests using 4 workers
+
+[1A[2K[1/7] [chromium] › tests/e2e/login.spec.js:4:3 › Login Interface › should display login form correctly
+[1A[2K[2/7] [chromium] › tests/e2e/login.spec.js:76:3 › Login Interface › should successfully login with valid credentials
+[1A[2K[3/7] [chromium] › tests/e2e/login.spec.js:50:3 › Login Interface › should show error message for invalid credentials
+[1A[2K[4/7] [chromium] › tests/e2e/login.spec.js:36:3 › Login Interface › should show validation for empty form submission
+[1A[2K  1) [chromium] › tests/e2e/login.spec.js:76:3 › Login Interface › should successfully login with valid credentials 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/login
+    Call log:
+    [2m  - navigating to "http://localhost:3000/login", waiting until "load"[22m
+
+
+      75 |
+      76 |   test('should successfully login with valid credentials', async ({ page }) => {
+    > 77 |     await page.goto('/login');
+
+
+[1A[2K  2) [chromium] › tests/e2e/login.spec.js:4:3 › Login Interface › should display login form correctly 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/login
+    Call log:
+    [2m  - navigating to "http://localhost:3000/login", waiting until "load"[22m
+
+
+      4 |   test('should display login form correctly', async ({ page }) => {
+      5 |     // Navigate to the login page
+    > 6 |     await page.goto('/login');
+    
+
+
+[1A[2K  3) [chromium] › tests/e2e/login.spec.js:50:3 › Login Interface › should show error message for invalid credentials 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/login
+    Call log:
+    [2m  - navigating to "http://localhost:3000/login", waiting until "load"[22m
+
+
+      49 |
+      50 |   test('should show error message for invalid credentials', async ({ page }) => {
+    > 51 |     await page.goto('/login');
+[1A[2K  4) [chromium] › tests/e2e/login.spec.js:36:3 › Login Interface › should show validation for empty form submission 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/login
+    Call log:
+    [2m  - navigating to "http://localhost:3000/login", waiting until "load"[22m
+
+
+      35 |
+      36 |   test('should show validation for empty form submission', async ({ page }) => {
+    > 37 |     await page.goto('/login');
+[1A[2K[5/7] [chromium] › tests/e2e/login.spec.js:124:3 › Login Interface › should navigate to register page
+[1A[2K[6/7] [chromium] › tests/e2e/static-login.spec.js:4:3 › Static Login Page Test › should test login form with static HTML
+[1A[2K[7/7] [chromium] › tests/e2e/static-login.spec.js:110:3 › Static Login Page Test › should test form validation
+[1A[2K  5) [chromium] › tests/e2e/login.spec.js:124:3 › Login Interface › should navigate to register page 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/login
+    Call log:
+    [2m  - navigating to "http://localhost:3000/login", waiting until "load"[22m
+
+
+      123 |
+      124 |   test('should navigate to register page', async ({ page }) => {
+    > 125 |     await page.goto('/login');
+[1A[2K  5 failed
+    [chromium] › tests/e2e/login.spec.js:4:3 › Login Interface › should display login form correctly 
+    [chromium] › tests/e2e/login.spec.js:36:3 › Login Interface › should show validation for empty form submission 
+    [chromium] › tests/e2e/login.spec.js:50:3 › Login Interface › should show error message for invalid credentials 
+    [chromium] › tests/e2e/login.spec.js:76:3 › Login Interface › should successfully login with valid credentials 
+    [chromium] › tests/e2e/login.spec.js:124:3 › Login Interface › should navigate to register page 
+  2 passed (4.7s)
+
+[36m  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit.[39m
